@@ -18,11 +18,11 @@ public class CpfTests
         Assert.Equal(new Cpf("11144477735"), new Cpf("111.444.777-35"));
 
     [Theory]
-    [InlineData("11144477743")]    // só o 1º verificador errado
-    [InlineData("11144477736")]    // só o 2º verificador errado
-    [InlineData("1114447773")]     // 10 dígitos
-    [InlineData("111444777350")]   // 12 dígitos
-    [InlineData("111A444777-35")]  // letra não é máscara
+    [InlineData("11144477743")]
+    [InlineData("11144477736")]
+    [InlineData("1114447773")]
+    [InlineData("111444777350")]
+    [InlineData("111A444777-35")]
     [InlineData("abc")]
     [InlineData("")]
     [InlineData("11111111111")]
