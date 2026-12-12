@@ -111,4 +111,21 @@ public class AccountTests
         Assert.Throws<InvalidCastException>(() => (List<Transaction>)account.Transactions);
         Assert.Equal(new Money(100m), account.Balance);
     }
+
+    public static TheoryData<decimal, bool> CanWithdrawCases => new()
+    {
+        { 99.99m, true },
+        { 100m, true },
+        { 100.01m, false }
+    };
+
+    [Theory]
+    [MemberData(nameof(CanWithdrawCases))]
+    public void CanWithdraw_ComparesWithBalance(decimal amount, bool expected)
+    {
+        var account = CreateAccount();
+        account.Deposit(new Money(100m), Day);
+
+        Assert.Equal(expected, account.CanWithdraw(new Money(amount)));
+    }
 }

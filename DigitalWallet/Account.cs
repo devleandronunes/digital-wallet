@@ -19,10 +19,12 @@ public class Account
         _transactions.Add(new Transaction(TransactionType.Deposit, amount, date));
     }
 
+    public bool CanWithdraw(Money amount) => amount.Amount <= Balance.Amount;
+
     public void Withdraw(Money amount, DateOnly date)
     {
         ArgumentOutOfRangeException.ThrowIfNegativeOrZero(amount.Amount);
-        if (amount.Amount > Balance.Amount) throw new InvalidOperationException("Not enough balance.");
+        if (!CanWithdraw(amount)) throw new InvalidOperationException("Not enough balance.");
         _transactions.Add(new Transaction(TransactionType.Withdrawal, amount, date));
     }
 }
