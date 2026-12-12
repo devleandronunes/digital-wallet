@@ -96,7 +96,10 @@ public class BankTests
     {
         var (bank, ana, bia) = CreateBankWithTwoAccounts();
 
-        Assert.Throws<ArgumentException>(() => bank.Transfer(new Cpf("98765432100"), BiaCpf, new Money(10m), Day));
+        var ex = Assert.Throws<ArgumentException>(() => bank.Transfer(new Cpf("98765432100"), BiaCpf, new Money(10m), Day));
+
+        Assert.Equal("fromCpf", ex.ParamName);
+        Assert.Contains("origin", ex.Message);
 
         AssertNothingChanged(ana, bia);
     }
@@ -106,7 +109,10 @@ public class BankTests
     {
         var (bank, ana, bia) = CreateBankWithTwoAccounts();
 
-        Assert.Throws<ArgumentException>(() => bank.Transfer(AnaCpf, new Cpf("98765432100"), new Money(10m), Day));
+        var ex = Assert.Throws<ArgumentException>(() => bank.Transfer(AnaCpf, new Cpf("98765432100"), new Money(10m), Day));
+
+        Assert.Equal("toCpf", ex.ParamName);
+        Assert.Contains("destination", ex.Message);
 
         AssertNothingChanged(ana, bia);
     }

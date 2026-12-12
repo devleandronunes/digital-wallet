@@ -24,8 +24,8 @@ public class Bank
     public void Transfer(Cpf fromCpf, Cpf toCpf, Money amount, DateOnly date)
     {
         ArgumentOutOfRangeException.ThrowIfNegativeOrZero(amount.Amount);
-        var fromAccount = FindByCpf(fromCpf) ?? throw new ArgumentException("Unknown destination.", nameof(fromCpf));
-        var toAccount = FindByCpf(toCpf) ?? throw new ArgumentException("Unknown origin.", nameof(toCpf));
+        var fromAccount = FindByCpf(fromCpf) ?? throw new ArgumentException("Unknown origin.", nameof(fromCpf));
+        var toAccount = FindByCpf(toCpf) ?? throw new ArgumentException("Unknown destination.", nameof(toCpf));
         if (fromAccount == toAccount) throw new InvalidOperationException("Origin and destination are the same.");
         if (!fromAccount.CanWithdraw(amount)) throw new InvalidOperationException("Not enough balance.");
         fromAccount.Withdraw(amount, date);
