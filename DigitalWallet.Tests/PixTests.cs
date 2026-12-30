@@ -13,6 +13,14 @@ public class PixTests
         Assert.Equal(new DateOnly(2026, 12, 31), method.SettlementDate(new DateOnly(2026, 12, 31)));
 
     [Fact]
+    public void Accepts_AmountAtTheLimit_IsFalse() =>
+        Assert.False(method.Accepts(new Money(0m)));
+
+    [Fact]
+    public void Accepts_AmountAboveTheLimit_IsTrue() =>
+        Assert.True(method.Accepts(new Money(0.01m)));
+
+    [Fact]
     public void FeeFor_ZeroAmount_Throws() =>
         Assert.Throws<ArgumentOutOfRangeException>(() => method.FeeFor(new Money(0m)));
 }

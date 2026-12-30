@@ -9,4 +9,6 @@ public class Pix : IPaymentMethod
     }
 
     public DateOnly SettlementDate(DateOnly date) => date;
+
+    public bool Accepts(Money amount) => amount.Amount > 0;
 }
